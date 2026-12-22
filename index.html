@@ -977,6 +977,89 @@ body:has(.duelArena) #settings button{white-space:nowrap}
  .duoResult{padding:0}
  #crewHP div{padding:2px 0}
 }
+
+#replay{width:min(1050px,96vw);height:min(810px,94vh);height:min(810px,94dvh);max-width:none;max-height:none;background:#101922;color:#edf5fb;border:0;padding:0;line-height:1.45;overflow:hidden;--film:#87ccff}
+#replay[open]{display:flex;flex-direction:column}
+#replay::backdrop{background:#060c12dc}
+#replay :focus-visible{outline:2px solid var(--film);outline-offset:-2px}
+#replay button:hover:not(:disabled){background:#2a4053}
+#replay button{font-size:inherit}
+#replay p{color:#b5cede;margin:16px}
+.filmHead,.filmHeading,.filmScore,.filmBottom,.filmTime{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.filmHead{padding:6px 12px;background:#192938;min-width:0}
+.filmHead strong{font-size:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 6px}
+.filmHead button{color:var(--film);flex:none}
+.filmLibrary{overflow:auto;overscroll-behavior:contain;padding:0 4% 30px;width:100%;max-width:760px;margin:0 auto}
+#replay .filmLibrary p{margin:16px 0}
+.filmLibrary h3{font-size:.94em;color:#b5cede;margin:28px 0 5px}
+.noFilms{text-align:center;padding:12vh 8%}
+.noFilms strong{font-size:1.5em}
+.filmRow{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:13px 5px;border-radius:0;border-top:1px solid var(--line)}
+.filmRow small{display:block;font-size:.9em;font-weight:400;color:#adc3d6;margin-top:4px}
+.filmRow .won,.filmRow .lost{font-weight:800;font-size:1.25em;color:#77debd}
+.filmRow .lost{color:#ffa492}
+.filmPlayer{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,38%)}
+.filmStage,.filmPanel{display:flex;flex-direction:column;min-height:0;min-width:0}
+.filmStage{background:#0b131b}
+.filmScore{justify-content:center;gap:28px;font-size:1.13em;padding:10px 0;line-height:1.15}
+.filmScore b:first-child{color:#ffc475}
+.filmScore b:last-child{color:var(--film)}
+.filmBoard{flex:1;min-height:0;width:100%;height:100%}
+.filmInk{font-size:35px;text-anchor:middle;font-weight:750;fill:#f4f9ff;stroke:#111b21;stroke-width:8px;paint-order:stroke}
+.filmPanel{padding:18px;overflow:auto;overscroll-behavior:contain}
+.filmView,.filmTools{display:grid;gap:5px;grid-template-columns:1fr 1fr}
+.filmView button,.filmTools button{background:#223344}
+#replay .filmView [aria-pressed=true]{color:var(--film);background:#203d56;box-shadow:inset 0 -2px var(--film)}
+.filmTime{padding:4px 0}
+.filmTime input{width:100%;min-width:0;accent-color:var(--film);height:36px;cursor:pointer;margin:0;touch-action:none}
+.filmTools{grid-template-columns:1fr 1.2fr 1fr 1fr}
+.filmTools button{padding:0 4px}
+#replay [data-film=play]{background:var(--film);color:#091723}
+#replay button[data-film=play]:hover:not(:disabled){background:#bedfff}
+.filmHeading{padding:22px 0 10px}
+.filmHeading span,.filmBottom{font-size:.92em;color:#b5cede}
+.filmEvents{position:relative;overflow:auto;overscroll-behavior:contain;flex:auto;min-height:86px}
+.filmEvents button{display:grid;grid-template-columns:3em 2.5em 1fr;width:100%;align-items:center;gap:6px;text-align:left;padding:7px 5px;font-weight:450;border-top:1px solid #273945;border-radius:0}
+.filmEvents time{color:#b3c7d6}
+.filmEvents b{color:var(--film)}
+.filmEvents [aria-current]{background:#1d3951}
+.filmBottom{border-top:1px solid var(--line)}
+.filmBottom button{color:#ffa995}
+@media(max-width:740px),(max-height:530px){
+ #replay{width:100vw;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-radius:0}
+ .filmHead{padding:1px 4px}
+ .filmHead strong{font-size:1em}
+ .filmPanel{padding:8px 12px 0}
+ .filmHeading{padding:10px 0 6px}
+ .filmScore{padding:6px 0}
+ .filmTime{padding:0}
+ .filmPlayer{grid-template-columns:1fr minmax(300px,44%)}
+}
+@media(max-width:740px) and (orientation:portrait){
+ .filmPlayer{grid-template-columns:1fr;grid-template-rows:min(106vw,51dvh) 1fr}
+ .filmPanel{padding-top:6px}
+}
+@media(max-width:450px){
+ body:has(.hall) #title button{padding-inline:5px;font-size:13px}
+ .dustfield:has([data-act=replay]){grid-template-rows:minmax(218px,1fr) max-content max-content auto}
+ .dustfield #control:has([data-act=replay]){display:flex;flex-wrap:wrap;gap:3px;justify-content:center;height:auto}
+ .dustfield #control:has([data-act=replay]) strong{text-align:center;flex-basis:100%;font-size:12px}
+ .dustfield #control:has([data-act=replay]) button{padding-inline:7px;min-height:35px}
+}
+.filmHeading{justify-content:flex-start;gap:4px;padding:6px 0 0}
+.filmHeading button{padding:0 6px;color:var(--sub)}
+.filmHeading button[aria-pressed=true]{color:var(--film);box-shadow:inset 0 -2px var(--film);border-radius:0}
+.filmHeading span{margin-left:auto;text-align:right;font-size:12px}
+.filmStats{overflow:auto;flex:auto;min-height:86px}
+.filmStats div{display:grid;grid-template-columns:38px 1fr 72px 66px;align-items:center;border-top:1px solid var(--line);min-height:37px;font-size:.92em}
+.filmStats span:last-child{text-align:right}
+#replay .filmStats[hidden],#replay .filmEvents[hidden]{display:none}
+@media(max-width:350px){.filmHeading span{font-size:11px}.filmHeading button{padding:0 3px}}
+#replay .filmView [aria-pressed=false],#replay .filmHeading [aria-pressed=false]{color:#c0d2e2;background:transparent}
+#replay .filmView [aria-pressed=false]{background:#223344}
+#replay .filmHeading [aria-pressed=true]{color:var(--film);background:#1d3951}
+@media(max-width:740px) and (orientation:portrait){.filmPlayer{grid-template-rows:min(106vw,51vh) 1fr;grid-template-rows:min(106vw,51dvh) 1fr}}
+
 </style>
 </head>
 <body>
@@ -1088,6 +1171,7 @@ body:has(.duelArena) #settings button{white-space:nowrap}
 <dialog id="swap"></dialog>
 <dialog id="live"></dialog>
 <dialog id="library" aria-label="沙二战术库"></dialog>
+<dialog id="replay" aria-label="对局回放"></dialog>
 <dialog id="finance"></dialog>
 <div id="toast" role="status"></div>
 <script>/* qrcode-generator 1.4.4
@@ -6335,6 +6419,7 @@ class Duel {
         this.locked[s] = { route: p.route, buy: p.buy };
         const { T, CT } = this.locked;
         if (T && CT) {
+            this.recipe = { seed, T, CT, rosters: structuredClone(this.economy.rosters), calls: [], end: 0, frags: '' };
             const loads = (side) => equipDuel(this.economy.rosters[side], side, this.locked[side].buy);
             const g = this.game = new DustTrial(loads('T'), loads('CT'), seed, 'T');
             g.versus = this.solo !== 'T';
@@ -6364,12 +6449,18 @@ class Duel {
         const g = this.game;
         if (!g)
             return false;
+        const issue = () => {
+            if (!teamCall(g, c))
+                return false;
+            this.recipe?.calls.push([g.frame, s, c]);
+            return true;
+        };
         if (s === 'T')
-            return teamCall(g, c);
+            return issue();
         const { rotation, midCommands, retriever, player } = g;
         Object.assign(g, { player: s, rotation: null, midCommands: [], retriever: -1 });
         try {
-            return teamCall(g, c);
+            return issue();
         }
         finally {
             Object.assign(g, { player, rotation, midCommands, retriever });
@@ -6395,6 +6486,10 @@ class Duel {
         const star = g.actors.filter(a => a.side === end.winner).sort((a, b) => b.kills - a.kills || b.hp - a.hp)[0];
         this.last = { winner: end.winner, reason: end.reason, best: star.side + ' ' + (star.index + 1) + ' 号', kills: star.kills, gun: star.gun.name,
             T: attacks[this.locked.T.route], CT: formations[this.locked.CT.route] };
+        if (this.recipe) {
+            this.last.replay = { ...this.recipe, end: g.frame, frags: JSON.stringify(g.frags) };
+            this.recipe = undefined;
+        }
         this.locked = {};
         this.drafts = { T: { route: 0, buy: 0 }, CT: { route: 0, buy: 0 } };
         this.expires = now + FREEZE_SECONDS * 1000;
@@ -6420,6 +6515,490 @@ class Duel {
     }
 }
 const ONLINE_ENGINE_END = true;
+let lastDemoId = 0;
+function makeDemoId() { return lastDemoId = Math.max(Date.now(), lastDemoId + 1); }
+function newDemo(mode, side, plan, round = 1, group = makeDemoId()) {
+    return { info: { id: makeDemoId(), group, mode, side, plan, round, duration: 0, won: false, result: '', limited: false }, frames: [], events: [] };
+}
+const demoName = (id) => (id < 5 ? 'T' : 'CT') + (id % 5 + 1);
+const demoTime = (n) => Math.round(n * 1000) / 1000;
+class DemoRecorder {
+    constructor(film) {
+        this.film = film;
+    }
+    sample(g, force = false) {
+        if (!force && g.frame % 12 !== 0 && !g.result)
+            return;
+        const { info, frames, events } = this.film, s = info.side;
+        const t = demoTime(g.time), prev = frames[frames.length - 1];
+        if (prev && prev.t >= t)
+            return;
+        const friends = g.actors.filter(a => a.side === s && a.hp);
+        const units = g.actors.map((a, id) => [
+            Math.round(a.x), Math.round(a.y), a.z, Math.round(a.face * 100) / 100, a.hp, a.gun.id, a.ammo,
+            Math.max(0, Math.ceil((a.blind - g.time) * 10)), Number(a.side === s || friends.some(m => m.seen.has(id)))
+        ]);
+        const zones = g.bursts.map((e) => [Math.round(e.p.x), Math.round(e.p.y), e.p.z, e.u, e.r, Number(e.hole > g.time),
+            Number(e.owner.side === s || friends.some(a => ray(a, e.p)))]);
+        const frame = { t, units, zones, flights: g.flights.map(f => {
+                const k = (g.time - f.start) / (f.end - f.start);
+                return [f.from.x, f.from.y, Math.round(f.from.x + k * (f.p.x - f.from.x)), Math.round(f.from.y + k * (f.p.y - f.from.y)), f.u, units[g.actors.indexOf(f.owner)][8]];
+            }), carrier: g.carrier, bomb: g.c4 && loc(g.c4), planted: g.planted,
+            worker: g.worker ? g.actors.indexOf(g.worker) : -1, progress: demoTime(g.progress), clock: Math.ceil(g.deadline - g.time),
+            shots: g.traces.map(tr => [tr.from, tr.to, tr.hit]) };
+        frames.push(frame);
+        const after = prev?.t ?? -1;
+        for (const f of g.flights)
+            if (demoTime(f.start) > after) {
+                const place = g.c4 && g.planted && sameFloorNear(f.p, g.c4, 30) ? 'C4' : pointName(closestSpot(f.p));
+                events.push({ t: demoTime(f.start), kind: '道具', label: demoName(g.actors.indexOf(f.owner)) + ' · ' + place + ' ' + f.u, private: f.owner.side !== s });
+            }
+        if (frame.planted && !prev?.planted)
+            events.push({ t, kind: '目标', label: (g.site === 4 ? 'B' : 'A') + ' 点已下包' });
+        if (!g.planted && prev && prev.carrier !== g.carrier)
+            events.push({ t, kind: '目标', label: g.carrier < 0 ? 'C4 掉落' : demoName(g.carrier) + ' 捡包', private: s !== 'T' });
+        if (g.planted && frame.worker !== -1 && frame.worker !== prev?.worker)
+            events.push({ t, kind: '目标', label: '开始拆包', private: s === 'T' && !friends.some(a => g.time - a.listenAt < .12) && !units[frame.worker][8] });
+        if (zones.some(z => z[5]) && !prev?.zones.some(z => z[5]))
+            events.push({ t, kind: '道具', label: '手雷破烟', private: !zones.some(z => z[5] && z[6]) });
+    }
+    finish(g, recipe) {
+        this.sample(g, true);
+        const { events, info } = this.film;
+        if (!recipe) {
+            for (const m of g.midCommands)
+                events.push({ t: demoTime(m.frame * TICK), kind: '指令', label: m.label + (m.style ? ' · ' + m.style : '') });
+            for (const cmd of g.commands2D)
+                events.push({ t: demoTime(cmd.frame * TICK), kind: '指令', label: demoName(cmd.id) + ' · ' + (cmd.item || '前往') + ' ' + pointName(cmd.spot) });
+            for (const o of g.commands)
+                if (o.at > 0 && o.side === info.side && !g.midCommands.some(m => Math.abs(m.frame * TICK - o.at) < .001))
+                    events.push({ t: demoTime(o.at), kind: '指令', label: o.order });
+        }
+        return closeDemo(this.film, g.outcome().winner, g.outcome().reason, g.frags);
+    }
+}
+function closeDemo(d, winner, reason, frags) {
+    const { info, events, frames } = d;
+    info.duration = frames[frames.length - 1].t;
+    info.result = winner + ' 胜 · ' + reason;
+    info.won = winner === info.side;
+    for (const f of frags)
+        events.push({ t: demoTime(f.time), kind: '交火', label: demoName(f.by) + '  ' + f.gun + '  →  ' + demoName(f.out) });
+    events.push({ t: info.duration, kind: '结果', label: info.result });
+    events.sort((a, b) => a.t - b.t);
+    return d;
+}
+// The arena runs the exact same engine locally and on the server. Reconstruct
+// only after settlement and require identical ending tick, outcome and kills.
+function replayDuel(recipe, card, film, solo) {
+    const d = new Duel(solo);
+    d.economy.rosters = JSON.parse(JSON.stringify(recipe.rosters));
+    d.lock('T', recipe.T, 0, recipe.seed);
+    d.lock('CT', recipe.CT, 0, recipe.seed);
+    const g = d.game, rec = new DemoRecorder(film);
+    rec.sample(g);
+    let i = 0;
+    while (!g.result && g.frame < Math.min(19000, recipe.end)) {
+        while (recipe.calls[i]?.[0] === g.frame) {
+            const [frame, s, cmd] = recipe.calls[i++];
+            const label = ({ A: '转 A', B: '转 B', group: '跟包集合', balance: '重整防线', spread: '分散守包', close: '收缩守包', split: '分路回防', direct: '直取拆包' })[cmd];
+            film.events.push({ t: demoTime(frame * TICK), kind: '指令', label: s + ' · ' + label, private: s !== film.info.side });
+            d.call(s, cmd);
+        }
+        g.step();
+        rec.sample(g);
+    }
+    if (!g.result || g.frame !== recipe.end || card.winner !== g.outcome().winner || g.outcome().reason !== card.reason ||
+        JSON.stringify(g.frags) !== recipe.frags)
+        throw Error('回放与结算不符');
+    return rec.finish(g, recipe);
+}
+// Compatibility with an older room server: only store the actual visible
+// snapshots. No seat code, authentication data, or guessed enemy positions.
+function captureView(film, v) {
+    const t = demoTime(v.time), prev = film.frames[film.frames.length - 1];
+    if (prev && t <= prev.t)
+        return;
+    film.info.limited = true;
+    const frame = { t, counts: v.counts, units: v.actors.map(a => a ? [a.x, a.y, 0, a.face, a.hp ?? -1, arsenal.find(g => g.name === a.gun)?.id || '', -1, 0, 1] : null),
+        zones: v.zones.map(z => [z.x, z.y, 0, z.u, z.r, 0, 1]), shots: v.shots.map(f => [f.from, f.to, f.hit]),
+        carrier: v.actors.findIndex(a => a?.carrying), bomb: v.bomb, planted: v.planted, worker: -1, progress: 0, clock: v.clock };
+    if (v.planted && !prev?.planted)
+        film.events.push({ t, kind: '目标', label: '已下包' });
+    film.frames.push(frame);
+}
+const demoLimit = 60;
+let demoDB;
+function openDemoDB() {
+    return demoDB ?? (demoDB = new Promise((resolve, reject) => {
+        const r = indexedDB.open('duopoint-replays', 1);
+        r.onupgradeneeded = () => { r.result.createObjectStore('rounds'); r.result.createObjectStore('info'); };
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = r.onblocked = () => reject(Error('无法打开回放库'));
+    }));
+}
+function demoRead(r) {
+    return new Promise((resolve, reject) => { r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+}
+const temporaryDemos = new Map();
+let demoWrites = Promise.resolve();
+let latestDemo = null;
+async function storeDemo(d) {
+    const db = await openDemoDB();
+    const tx = db.transaction(['info', 'rounds'], 'readwrite');
+    const index = tx.objectStore('info'), rounds = tx.objectStore('rounds');
+    index.put(d.info, d.info.id);
+    rounds.put(d, d.info.id);
+    const keys = index.getAllKeys();
+    keys.onsuccess = () => {
+        for (const key of keys.result.slice(0, -demoLimit)) {
+            index.delete(key);
+            rounds.delete(key);
+        }
+    };
+    return new Promise((resolve, reject) => { tx.oncomplete = () => resolve(); tx.onabort = () => reject(tx.error); });
+}
+function saveDemo(d) {
+    latestDemo = d;
+    demoWrites = demoWrites.then(() => storeDemo(d)).catch(() => {
+        temporaryDemos.set(d.info.id, d);
+        if (temporaryDemos.size > 5)
+            temporaryDemos.delete(temporaryDemos.keys().next().value);
+        say('储存空间不可用，最近 5 局仅本次打开可看');
+    });
+}
+async function demoList() {
+    await demoWrites;
+    const rows = [...temporaryDemos.values()].map(v => v.info);
+    try {
+        const db = await openDemoDB();
+        rows.push(...await demoRead(db.transaction('info').objectStore('info').getAll()));
+    }
+    catch { }
+    return rows.sort((a, b) => b.id - a.id);
+}
+async function loadDemo(id) {
+    if (latestDemo?.info.id === id)
+        return latestDemo;
+    if (temporaryDemos.has(id))
+        return temporaryDemos.get(id);
+    const db = await openDemoDB();
+    return demoRead(db.transaction('rounds').objectStore('rounds').get(id));
+}
+async function eraseDemo(id) {
+    await demoWrites;
+    if (!temporaryDemos.delete(id)) {
+        const db = await openDemoDB();
+        const tx = db.transaction(['info', 'rounds'], 'readwrite');
+        for (const name of ['info', 'rounds'])
+            tx.objectStore(name).delete(id);
+        await new Promise((resolve, reject) => { tx.oncomplete = () => resolve(); tx.onabort = () => reject(tx.error); });
+    }
+    if (latestDemo?.info.id === id)
+        latestDemo = null;
+}
+const recordings = new WeakMap();
+function startDemo(g, from) {
+    const film = newDemo(match ? match.post ? '下包后' : match.limit === 24 ? '常规赛' : '短练' : '演练', g.player, g.openingName, match?.number, match?.demoGroup);
+    if (from) {
+        const base = recordings.get(from)?.film;
+        if (base) {
+            film.frames = base.frames.filter(f => f.t < demoTime(g.time));
+            film.events = base.events.filter(e => e.t < demoTime(g.time) && e.kind !== '结果' && e.kind !== '交火' && e.kind !== '指令');
+            film.events.push({ t: demoTime(g.time), kind: '指令', label: '重新决策' });
+            film.info.group = base.info.group;
+            film.info.round = base.info.round + 1;
+            film.info.mode = '演练重试';
+        }
+    }
+    const rec = new DemoRecorder(film);
+    recordings.set(g, rec);
+    rec.sample(g, true);
+}
+function finishDemo(g) {
+    const rec = recordings.get(g);
+    if (rec && !rec.film.info.result)
+        saveDemo(rec.finish(g));
+}
+function arenaDemo(a, v) {
+    const live = v.live, s = v.side, n = v.score.T + v.score.CT;
+    if (live && a.net) {
+        if (!a.partial || a.partial.info.round !== v.round)
+            a.partial = newDemo('好友对战', s, duelPlans(s)[v.own?.route ?? a.pick.route], v.round, a.demoGroup);
+        captureView(a.partial, live);
+        a.observed = live.frags;
+    }
+    if (!v.last || !n || n <= a.savedRound)
+        return;
+    a.savedRound = n;
+    const card = v.last;
+    let d;
+    if (card.replay) {
+        try {
+            d = replayDuel(card.replay, card, newDemo(a.net ? '好友对战' : '沙二擂台', s, card[s], n, a.demoGroup), a.net ? null : s);
+        }
+        catch { /* Different server versions may have different rule sets. */ }
+    }
+    if (!d && a.partial?.frames.length && a.partial.info.round === n)
+        d = closeDemo(a.partial, card.winner, card.reason, a.observed);
+    if (d)
+        saveDemo(d);
+    else
+        say('本回合记录不完整，无法生成回放');
+    a.partial = undefined;
+    a.observed = [];
+}
+function replayDialog() { return el('replay'); }
+function filmClock(t) {
+    const s = Math.max(0, Math.floor(t));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function filmText(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+let filmAnimation = 0, filmSession = 0;
+function stopFilm() {
+    cancelAnimationFrame(filmAnimation);
+    filmSession++;
+}
+async function openReplay(recent = false, id = 0) {
+    const box = replayDialog();
+    stopFilm();
+    const session = filmSession;
+    box.innerHTML = '<div class="filmHead"><strong>对局回放</strong><button data-film="close">关闭</button></div><p>正在读取回放…</p>';
+    box.onclick = e => { if (e.target.closest('[data-film="close"]'))
+        box.close(); };
+    box.onclose = () => { if (!box.open) {
+        stopFilm();
+        box.replaceChildren();
+        box.onclick = null;
+    } };
+    if (!box.open)
+        box.showModal();
+    try {
+        if (recent || id) {
+            const d = recent ? latestDemo : await loadDemo(id);
+            if (session !== filmSession || !box.open)
+                return;
+            if (d) {
+                watchFilm(d);
+                return;
+            }
+        }
+        const rows = await demoList();
+        if (session !== filmSession || !box.open)
+            return;
+        const groups = new Map();
+        for (const info of rows) {
+            if (!groups.has(info.group))
+                groups.set(info.group, []);
+            groups.get(info.group).push(info);
+        }
+        let list = '';
+        for (const [group, items] of groups) {
+            const date = new Date(group).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            list += '<h3>' + date + '　' + filmText(items[items.length - 1].mode) + '</h3>';
+            for (const i of items)
+                list += `<button class="filmRow" data-open="${i.id}"><span class="${i.won ? 'won' : 'lost'}">${i.won ? '胜' : '负'}</span><span>第 ${i.round} 回合 · ${i.side}　${filmText(i.plan)}<small>${filmText(i.result)}${i.limited ? ' · 仅我方视野' : ''}${temporaryDemos.has(i.id) ? ' · 临时保存' : ''}</small></span><time>${filmClock(i.duration)}</time></button>`;
+        }
+        box.querySelector('p').outerHTML = '<div class="filmLibrary"><p>本机自动保留最近 ' + demoLimit + ' 个已结束的回合。清除网站数据会删除回放。</p>' + (list || '<div class="noFilms"><strong>还没有回放</strong><p>完成一回合后，就可以在这里查看双方走位和关键事件。</p></div>') + '</div>';
+        box.querySelectorAll('[data-open]').forEach(b => b.onclick = () => void openReplay(false, Number(b.dataset.open)));
+    }
+    catch {
+        box.querySelector('p')?.replaceChildren('读取失败，请关闭后重试。');
+    }
+}
+function filmAt(frames, time) {
+    let lo = 0, hi = frames.length;
+    while (lo + 1 < hi) {
+        const m = (lo + hi) >> 1;
+        if (frames[m].t <= time)
+            lo = m;
+        else
+            hi = m;
+    }
+    return lo;
+}
+function filmMap(d, now, team) {
+    const i = filmAt(d.frames, now), f = d.frames[i], next = d.frames[i + 1], ours = d.info.side;
+    const ratio = next && next.t - f.t < .22 ? (now - f.t) / (next.t - f.t) : 0;
+    const own = (id) => (id < 5 ? 'T' : 'CT') === ours;
+    const people = f.units.map((a, j) => {
+        if (!a || !a[4] || team && !a[8])
+            return null;
+        const b = next?.units[j];
+        const r = b && b[4] && a[2] === b[2] && (!team || b[8]) ? ratio : 0;
+        return { x: a[0] + (r ? (b[0] - a[0]) * r : 0), y: a[1] + (r ? (b[1] - a[1]) * r : 0), a };
+    });
+    let art = '';
+    const colors = { 烟: '#d6e2ed', 火: '#ff7b36', 雷: '#ffbf76', 闪: '#fffde7', 诱饵: '#7bf2c8' };
+    for (const [x, y, , u, r, broken, seen] of f.zones) {
+        if (r <= 0 || team && !seen)
+            continue;
+        art += `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${colors[u]}" fill-opacity="${broken ? .05 : .38}" stroke="${colors[u]}" stroke-width="4" ${broken ? 'stroke-dasharray="10 10"' : ''}/><text y="10">${broken ? '破烟' : u}</text></g>`;
+    }
+    for (const [x, y, tx, ty, u, seen] of f.flights || []) {
+        if (team && !seen)
+            continue;
+        art += `<path d="M${x} ${y}L${tx} ${ty}" stroke="${colors[u]}" fill="none" stroke-dasharray="10 7" stroke-width="5"/><circle cx="${tx}" cy="${ty}" r="12" fill="${colors[u]}"/>`;
+    }
+    for (const [from, to, hit] of f.shots) {
+        const a = people[from], b = people[to];
+        if (a && b)
+            art += `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${hit ? '#ff7754' : '#f7e8c8'}" stroke-width="${hit ? 7 : 3}"/>`;
+    }
+    people.forEach((p, j) => {
+        if (!p)
+            return;
+        const { x, y, a } = p, color = j < 5 ? '#ffc475' : '#8acbff', show = !team || own(j);
+        art += `<g data-unit="${j}" transform="translate(${x} ${y})"><path d="M48 0L21 -14V14Z" fill="${color}" transform="rotate(${a[3] * 180 / Math.PI})"/><circle r="26" fill="${color}" stroke="${show && a[7] ? '#fff' : '#09141e'}" stroke-width="6"/><text y="12" style="fill:#0a1622;stroke:none">${j % 5 + 1}</text>`;
+        if (show && a[4] > 0)
+            art += `<path stroke="#0b131c" stroke-width="8" d="M-24 33h48"/><path stroke="${a[4] < 30 ? '#ff776a' : color}" stroke-width="6" d="M-24 33h${a[4] * .48}"/>`;
+        if (show && j === f.carrier)
+            art += '<rect x="14" y="-37" width="19" height="22" fill="#f86449" stroke="#101822" stroke-width="4"/>';
+        if (show && j === f.worker)
+            art += '<text y="-47">' + (f.planted ? '拆包 ' : '下包 ') + f.progress.toFixed(1) + 's</text>';
+        art += '</g>';
+    });
+    if (f.bomb && (!team || f.planted || ours === 'T'))
+        art += `<g transform="translate(${f.bomb.x} ${f.bomb.y})"><circle r="29" fill="none" stroke="#ff674a" stroke-width="6"/><text y="-34">C4</text></g>`;
+    const counts = f.counts ?? { T: f.units.slice(0, 5).filter(a => a?.[4]).length, CT: f.units.slice(5).filter(a => a?.[4]).length };
+    return { art, clock: (f.planted ? 'C4 ' : '') + filmClock(f.clock), t: counts.T, ct: counts.CT, frame: f };
+}
+function watchFilm(d) {
+    const box = replayDialog(), info = d.info, end = info.duration, start = d.frames[0].t, session = filmSession;
+    let stats = false, previousRows = '', now = start, team = info.limited, playing = false, last = 0, active = -1, events = [];
+    box.innerHTML = `<div class="filmHead"><button data-film="list">记录</button><strong>第 ${info.round} 回合 · ${info.side}　${filmText(info.plan)}</strong><button data-film="close">关闭</button></div>
+ <div class="filmPlayer">
+ <div class="filmStage"><div class="filmScore"><b></b><strong></strong><b></b></div>
+ <svg class="filmBoard" viewBox="-18 -18 1265 1274" role="img" aria-label="沙二回合回放">
+ ${document.getElementById('drawing') ? '<use href="#drawing"/>' : floorArt()}
+ <g class="filmInk"><text x="990" y="267">A</text><text x="258" y="202">B</text><text x="1072" y="496">A 大</text><text x="706" y="540">A 小</text><text x="565" y="462">中门</text><text x="158" y="603">B 洞</text><text x="790" y="289">警家</text></g><g class="filmInk filmUnits"></g></svg></div>
+ <div class="filmPanel">
+ <div class="filmView"><button data-film="full" ${info.limited ? 'disabled' : ''}>全图</button><button data-film="team">我方视野</button></div>
+ <div class="filmTime"><time></time><input type="range" aria-label="回放进度" min="${start}" max="${end}" step="0.001" value="${start}"><time>${filmClock(end)}</time></div>
+ <div class="filmTools"><button data-film="back">−5 秒</button><button data-film="play">播放</button><button data-film="next">+5 秒</button><select aria-label="回放速度">${[.5, 1, 2, 4].map(n => '<option ' + (n === 1 ? 'selected' : '') + ' value="' + n + '">' + n + '×</option>').join('')}</select></div>
+ <div class="filmHeading"><button data-film="events" aria-pressed="true">关键事件</button><button data-film="stats" aria-pressed="false">队员状态</button><span>${info.limited ? '仅记录当时我方画面' : '点击回看前 2 秒'}</span></div>
+ <div class="filmEvents"></div><div class="filmStats" hidden></div>
+ <div class="filmBottom"><span>${filmText(info.result)}</span><button data-film="delete">删除</button></div></div></div>`;
+    const get = (key) => box.querySelector('[data-film="' + key + '"]');
+    const input = box.querySelector('input'), speed = box.querySelector('select'), ink = box.querySelector('.filmUnits'), feed = box.querySelector('.filmEvents'), timer = box.querySelector('time');
+    const score = box.querySelector('.filmScore').children;
+    const roster = box.querySelector('.filmStats'), hint = box.querySelector('.filmHeading span');
+    const eventHint = hint.textContent;
+    function tab(on) {
+        stats = on;
+        roster.hidden = !on;
+        feed.hidden = on;
+        hint.textContent = on ? '血量 / 余弹' : eventHint;
+        get('events').setAttribute('aria-pressed', String(!on));
+        get('stats').setAttribute('aria-pressed', String(on));
+        active = -1;
+        render();
+    }
+    get('events').onclick = () => tab(false);
+    get('stats').onclick = () => tab(true);
+    function render() {
+        const draw = filmMap(d, now, team);
+        ink.innerHTML = draw.art;
+        score[0].textContent = 'T　' + draw.t;
+        score[1].textContent = draw.clock;
+        score[2].textContent = draw.ct + '　CT';
+        timer.textContent = filmClock(now);
+        input.value = String(now);
+        if (stats) {
+            const rows = draw.frame.units.map((a, j) => {
+                const friendly = (j < 5 ? 'T' : 'CT') === info.side;
+                if (team && !friendly)
+                    return '';
+                const status = !a || !a[4] ? '出局' : a[7] ? '致盲 ' + (a[7] / 10).toFixed(1) + 's' : d.info.limited ? '' : a[2] ? '上层' : '下层';
+                return '<div><b style="color:' + (j < 5 ? '#ffc475' : '#8acbff') + '">' + demoName(j) + '</b><span>' + filmText(byId[a?.[5] || '']?.name || '') + '</span><span>' + status + '</span><span>' + (a && a[4] > 0 ? a[4] + ' / ' + (a[6] < 0 ? '—' : a[6]) : '—') + '</span></div>';
+            }).join('');
+            if (previousRows !== rows) {
+                roster.innerHTML = rows;
+                previousRows = rows;
+            }
+            return;
+        }
+        let n = -1;
+        while (n + 1 < events.length && events[n + 1].t <= now)
+            n++;
+        if (n !== active) {
+            feed.children[active]?.removeAttribute('aria-current');
+            active = n;
+            const row = feed.children[n];
+            if (row) {
+                row.setAttribute('aria-current', 'true');
+                if (row.offsetTop < feed.scrollTop || row.offsetTop + row.offsetHeight > feed.scrollTop + feed.clientHeight)
+                    feed.scrollTop = Math.max(0, row.offsetTop - row.offsetHeight);
+            }
+            else
+                feed.scrollTop = 0;
+        }
+    }
+    function view(own) {
+        team = own;
+        active = -1;
+        previousRows = '';
+        roster.replaceChildren();
+        get('full').setAttribute('aria-pressed', String(!own));
+        get('team').setAttribute('aria-pressed', String(own));
+        events = d.events.filter(e => !own || !e.private);
+        feed.innerHTML = events.map((e, n) => `<button data-event="${n}"><time>${filmClock(e.t)}</time><b>${e.kind}</b><span>${filmText(e.label)}</span></button>`).join('');
+        render();
+    }
+    function play(on) {
+        cancelAnimationFrame(filmAnimation);
+        playing = on;
+        get('play').textContent = on ? '暂停' : now >= end ? '重播' : '播放';
+        if (on) {
+            last = performance.now();
+            filmAnimation = requestAnimationFrame(tick);
+        }
+    }
+    function tick(stamp) {
+        if (!box.open || session !== filmSession)
+            return;
+        if (stamp - last >= 30) {
+            now = Math.min(end, now + Math.min(200, stamp - last) * Number(speed.value) / 1000);
+            last = stamp;
+            render();
+        }
+        if (now >= end)
+            play(false);
+        else
+            filmAnimation = requestAnimationFrame(tick);
+    }
+    function seek(t, resume) {
+        now = Math.max(start, Math.min(end, t));
+        render();
+        play(resume && now < end);
+    }
+    input.oninput = () => seek(input.valueAsNumber, false);
+    get('play').onclick = () => seek(now >= end ? start : now, !playing);
+    get('full').onclick = () => view(false);
+    get('team').onclick = () => view(true);
+    get('back').onclick = () => seek(now - 5, playing);
+    get('next').onclick = () => seek(now + 5, playing);
+    get('list').onclick = () => void openReplay();
+    feed.onclick = e => {
+        const row = e.target.closest('[data-event]');
+        if (row)
+            seek(events[Number(row.dataset.event)].t - 2, true);
+    };
+    get('delete').onclick = async () => {
+        play(false);
+        if (!confirm('删除本回合回放？删除后无法恢复。'))
+            return;
+        try {
+            await eraseDemo(info.id);
+            if (session === filmSession && box.open)
+                void openReplay();
+        }
+        catch {
+            get('delete').textContent = '删除失败，请重试';
+        }
+    };
+    view(team);
+}
 // The sources document the ideas. Team splits, waits and routes are simulator adaptations.
 const sources = {
     ct: ['caubycs · CT 战术手册', 'https://caubycs.substack.com/p/playbook-ct-dust-ii'],
@@ -6989,7 +7568,7 @@ function fieldControls(sim) {
         return;
     }
     el('control').innerHTML = sim.result ?
-        '<strong>' + sim.result + ' · ' + sim.outcome().reason + '</strong>' + (review?.saved ? btn('回到决策点', 'rewind', false, false, 'neutral') : '') + btn('再练一局', 'drill', false, false, 'launch') :
+        '<strong>' + sim.result + ' · ' + sim.outcome().reason + '</strong>' + btn('回放', 'replay', false, false, 'neutral') + (review?.saved ? btn('回到决策点', 'rewind', false, false, 'neutral') : '') + btn('再练一局', 'drill', false, false, 'launch') :
         '<div class="orders">' + ['近压', '均衡', '架枪'].map(o => btn(o, 'order ' + o, sim.orders[side] === o)).join('') + '</div>' +
             (match ? btn('保枪', 'save', false, false, 'sub') : '') + tempoPicker() +
             btn(paused ? (sim.time ? '继续' : '开始') : '暂停', 'pause', false, false, paused ? 'launch' : 'neutral');
@@ -8043,7 +8622,7 @@ function startMatch() {
         return;
     el('info').hidden = true;
     setups.set(side + budget, { team, slots, gun, selected });
-    match = { start: side, limit: format === 'regular' ? 24 : PRACTICE_ROUNDS, post: format === 'retake',
+    match = { demoGroup: makeDemoId(), start: side, limit: format === 'regular' ? 24 : PRACTICE_ROUNDS, post: format === 'retake',
         economy: new Economy(side === 'T' ? kits.T : defaultSlots('T'), side === 'CT' ? kits.CT : defaultSlots('CT')), books: [], ids: Object.freeze(kits[side].slice()), number: 0, freezeEnd: 0, buyEnd: 0, nextAt: 0, score: [0, 0], settled: false };
     startRound();
     timer = window.setInterval(checkClock, 80);
@@ -8124,6 +8703,8 @@ function checkClock() {
         return;
     }
     if (!m.settled) {
+        if (trial instanceof DustTrial)
+            finishDemo(trial);
         m.settled = true;
         closeLive();
         el('resupply').hidden = true;
@@ -8137,10 +8718,10 @@ function checkClock() {
         showSummary(book);
         controls();
     }
-    if (m.nextAt && finance().open) {
+    if (m.nextAt && (finance().open || replayDialog().open)) {
         m.nextAt = now + 5000;
         if (el('nextRound'))
-            el('nextRound').textContent = '关闭账单后继续';
+            el('nextRound').textContent = '关闭后继续';
         return;
     }
     if (m.nextAt && now >= m.nextAt) {
@@ -8156,7 +8737,7 @@ function finishControls(sim) {
         return;
     const result = m.score.join(' : ');
     const title = m.nextAt ? sim.result : m.score[0] === m.score[1] ? '平局' : m.score[0] > m.score[1] ? '我方获胜' : '我方落败';
-    el('control').innerHTML = '<strong>' + title + '　' + result + '</strong>' + btn('经济账单', 'ledger', false, false, 'neutral') +
+    el('control').innerHTML = '<strong>' + title + '　' + result + '</strong>' + btn('回放', 'replay', false, false, 'neutral') + btn('经济账单', 'ledger', false, false, 'neutral') +
         (m.nextAt ? '<span id="nextRound">准备下一回合</span>' : btn(hall ? '返回大厅' : '返回武器库', 'exit', false, false, 'launch'));
 }
 let liveGroup = '长枪', liveIndex = 0, liveSignature = '';
@@ -8363,7 +8944,7 @@ function hallPlan() {
     update('routeName', post ? 'A 点 · ' + opening.title : opening.title);
 }
 function showHall() {
-    el('title').innerHTML = btn('武器库', 'quick') + btn('战术库', 'library') + btn('枪械实验室', 'lab');
+    el('title').innerHTML = btn('武器库', 'quick') + btn('战术库', 'library') + btn('枪械实验室', 'lab') + btn('对局回放', 'replays');
     el('settings').innerHTML = location.protocol === 'https:' ? btn('分享', 'share', false, false, 'shareLink') : '';
     app.className = 'hall';
     const emblem = (ct) => `<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">${ct ?
@@ -8441,8 +9022,12 @@ function arenaEntrances() {
  ${btn(crest(3) + '<span>好友对战<small>双人房 · 各带五人</small></span>', 'friends')}</div>`;
 }
 class ArenaSession {
+    resetDemos() { this.demoGroup = makeDemoId(); this.savedRound = 0; this.partial = undefined; this.observed = []; }
     constructor(net) {
         this.net = net;
+        this.demoGroup = makeDemoId();
+        this.savedRound = 0;
+        this.observed = [];
         this.room = null;
         this.ticket = { code: '', token: '' };
         this.local = null;
@@ -8530,6 +9115,7 @@ function openArena(net, ticket, code = '') {
         roomEntry(a, code);
 }
 function roomEntry(a, code = '') {
+    a.resetDemos();
     a.room = null;
     a.ticket = { code: '', token: '' };
     a.view = null;
@@ -8585,6 +9171,8 @@ async function requestRoom(a, action, call = '') {
         }
         if (!r.view || !r.token)
             throw Error();
+        if (a.room && r.series !== a.room.series)
+            a.resetDemos();
         if (a.view?.round !== r.view.round || r.series !== a.room?.series)
             a.pick = r.draft;
         a.until = Date.now() + r.seconds * 1000;
@@ -8705,6 +9293,7 @@ function arenaAction(key, arg) {
         }
         if (v.score[side] === 2)
             a.rival = (a.rival + 1) % rivals.length;
+        a.resetDemos();
         a.local = new Duel(side);
         a.view = a.local.view(side);
         a.until = 0;
@@ -8722,6 +9311,7 @@ function drawArena(a) {
         return;
     }
     const live = v.live;
+    arenaDemo(a, v);
     const stamp = [r?.series, v.round, live ? 'live' : v.done ? 'done' : 'prep', v.own?.buy, v.ready, r?.again, r?.offered, a.pick.route, a.pick.buy, a.rival].join('-');
     const fresh = a.stamp !== stamp;
     a.stamp = stamp;
@@ -8749,7 +9339,7 @@ function drawArena(a) {
         if (v.done) {
             const again = r ? (r.again ? '等待对方回应' : r.offered ? '接受再战' : '再战一场') : won ? '挑战下一队 · ' + rivals[(a.rival + 1) % 3].name : '原队复仇';
             app.className = 'duelArena';
-            app.innerHTML = `<div class="duoEntry finish">${crest(r ? 3 : a.rival)}${score}${recap}${r ? '' : '<p>当前 ' + a.wins + ' 连胜　最高 ' + recordWins() + ' 连胜</p>'}${btn(again, 'again', false, r?.again, 'launch')}</div>`;
+            app.innerHTML = `<div class="duoEntry finish">${crest(r ? 3 : a.rival)}${score}${recap}${btn('对局回放', 'replays', false, false, 'neutral')}${r ? '' : '<p>当前 ' + a.wins + ' 连胜　最高 ' + recordWins() + ' 连胜</p>'}${btn(again, 'again', false, r?.again, 'launch')}</div>`;
             return;
         }
         app.className = 'duelArena duelPlay' + (live ? ' running' : '') + (r ? ' netPlay' : '');
@@ -9057,6 +9647,10 @@ function replaceGun(id) {
     say(startGun(gun.id) ? '已更换初始手枪' : '已加入槽位，可装备此枪');
 }
 function dispatch(key, arg) {
+    if (key === 'replays' || key === 'replay') {
+        void openReplay(key === 'replay');
+        return;
+    }
     if (key === 'sound') {
         mix.toggle();
         const button = document.querySelector('[data-act="sound"]');
@@ -9119,6 +9713,7 @@ function dispatch(key, arg) {
             const copy = review.rewind(trial);
             if (!copy)
                 return;
+            startDemo(copy, trial);
             trial = copy;
             paused = true;
             acc = 0;
@@ -9157,6 +9752,7 @@ function dispatch(key, arg) {
         }
         if (key === 'deploy') {
             launchPlan(g);
+            startDemo(g);
             historyGear.length = 0;
             if (match) {
                 match.buyEnd = Date.now() + BUY_SECONDS * 1000;
@@ -9368,6 +9964,8 @@ function runTrial(current) {
             while (acc >= TICK && !current.result) {
                 current.step();
                 acc -= TICK;
+                if (current instanceof DustTrial)
+                    recordings.get(current)?.sample(current);
                 if (review && current instanceof DustTrial && review.capture(current)) {
                     paused = true;
                     acc = 0;
@@ -9380,10 +9978,14 @@ function runTrial(current) {
         last = now;
         if (!current.result)
             requestAnimationFrame(loop);
-        else if (match)
-            checkClock();
-        else
-            controls();
+        else {
+            if (current instanceof DustTrial)
+                finishDemo(current);
+            if (match)
+                checkClock();
+            else
+                controls();
+        }
     }
     requestAnimationFrame(loop);
 }
@@ -9468,6 +10070,8 @@ el('brand').onclick = e => {
     returnHome();
 };
 window.addEventListener('popstate', e => {
+    if (replayDialog().open)
+        replayDialog().close();
     if (arenaUI && !e.state?.duel)
         returnHome(true);
     if (inDrill() && !e.state?.duopointDrill)

@@ -1,7 +1,7 @@
 // Only public game assets are cached. Seat tokens and POST responses stay out.
 const base=new URL(self.registration.scope)
 const prefix='duopoint:'+base.pathname+':'
-const version=prefix+'7756c061b681'
+const version=prefix+'44df0387b5f5'
 const paths=['./','./icon.svg','./manifest.webmanifest'].map(path=>new URL(path,base).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
